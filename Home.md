@@ -33,7 +33,7 @@ FlipFlop SDK
  - Application instance의 onCreate()에서 호출하는 것을 추천한다.
 
 ```
-FlipFlop.initialize(clientId, clientSecret)
+fun FlipFlop.initialize(clientId: String, clientSecret: String)
 ```
 
 4. 사용자 인증
@@ -44,5 +44,5 @@ FlipFlop.initialize(clientId, clientSecret)
  - profileUrl은 선택이다.
 
 ```
-suspend FlipFlop.authorize(userId, username, profileUrl): FFResult<FlipFlop, FlipFlopException>
+suspend fun authorize(userId: String, username: String, profileUrl: String? = null): FFResult<FlipFlop, FlipFlopException>
 ```
