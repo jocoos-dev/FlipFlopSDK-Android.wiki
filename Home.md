@@ -4,7 +4,8 @@ FlipFlop SDK
 
 ## 소개
 
-라이브 커머스 SDK
+ - 라이브 커머스 SDK
+ - 빠르고 편하게 자사 서비스에 동영상 관련 기능을 추가할 수 있도록 해준다.
 
 ## 사용방법
 
@@ -46,3 +47,7 @@ fun FlipFlop.initialize(clientId: String, clientSecret: String)
 ```
 suspend fun authorize(userId: String, username: String, profileUrl: String? = null): FFResult<FlipFlop, FlipFlopException>
 ```
+
+5. 마무리
+
+ - SDK에서 제공하는 기능을 사용하는 앱을 개발한다.
