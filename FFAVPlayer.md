@@ -70,7 +70,7 @@ player.setMute(true)
 ### 비디오 반복
 default true
 ```kotlin
-player.setRepeat(true)
+player.repeat = true
 ```
 
 ### 비디오 총 재생시간
