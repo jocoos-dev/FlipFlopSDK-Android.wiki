@@ -9,11 +9,12 @@ A media player for Android based on Flipflop sdk
 ### 최상위 build.gradle에 다음 항목을 추가한다.
     allprojects {
         repositories {
+            maven { url 'https://jitpack.io' }
             maven { url 'https://dl.bintray.com/jocoos/flipflop/' }
         }
     }
 ### 프로젝트의 build.gradle에 다음 항목을 추가한다.
-    implementation('com.jocoos.flipflop:flipflop-core:0.7.15@aar') {
+    implementation('com.jocoos.flipflop:flipflop-core:0.7.35@aar') {
         transitive = true
     }
 
