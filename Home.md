@@ -7,6 +7,23 @@ FlipFlop SDK
  - 라이브 커머스 SDK
  - 빠르고 편하게 자사 서비스에 동영상 관련 기능을 추가할 수 있도록 해준다.
 
+## 설치
+
+ - 최상위 build.gradle에 다음 항목을 추가한다.
+```
+allprojects {
+    repositories {
+        maven { url 'https://dl.bintray.com/jocoos/flipflop/' }
+    }
+}
+```
+ - 프로젝트의 build.gradle에 다음 항목을 추가한다.
+```
+implementation('com.jocoos.flipflop:flipflop-core:0.7.35@aar') {
+    transitive = true
+}
+```
+
 ## 사용방법
 
 1. AndroidManifest.xml에 아래의 내용을 추가하여 권한이 허용되도록 한다.
