@@ -19,7 +19,7 @@ allprojects {
 ```
  - 프로젝트의 build.gradle에 다음 항목을 추가한다.
 ```
-implementation('com.jocoos.flipflop:flipflop-core:0.7.35@aar') {
+implementation('com.jocoos.flipflop:flipflop-core:0.7.40@aar') {
     transitive = true
 }
 ```
