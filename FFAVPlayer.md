@@ -14,7 +14,7 @@ A media player for Android based on Flipflop sdk
         }
     }
 ### 프로젝트의 build.gradle에 다음 항목을 추가한다.
-    implementation('com.jocoos.flipflop:flipflop-core:0.7.35@aar') {
+    implementation('com.jocoos.flipflop:flipflop-core:0.7.40@aar') {
         transitive = true
     }
 
@@ -42,9 +42,34 @@ suspend fun FlipFlop.authorize(userId: String, username: String, profileUrl: Str
 prepare 함수를 호출해준다. view는 FFView(com.jocoos.flipflop.view.FFView)를 넣어준다.
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
-    val player = flipFlopInstance.getAVPlayer(context, "media data source url", lifecycle).apply {
+    val player = flipFlopInstance.getAVPlayer(context, "media data source url").apply {
     listener = this@Activity
     prepare(this@Activity, view)
+}
+```
+
+### Lifecycle
+라이프 싸이클에 맞게 아래의 함수를 호출해 주어야 한다.
+(이 작업을 간단하게 하고 싶으면 샘플 앱의 FFAVPlayerLifecycleWrapper를 참고한다.)
+```kotlin
+fun onStart() {
+        player.onStart()
+    }
+
+fun onResume() {
+    player.onResume()
+}
+
+fun onPause() {
+    player.onPause()
+}
+
+fun onStop() {
+    player.onStop()
+}
+
+fun onDestroy() {
+    player.onDestroy()
 }
 ```
 
