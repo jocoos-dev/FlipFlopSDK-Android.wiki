@@ -53,23 +53,23 @@ override fun onCreate(savedInstanceState: Bundle?) {
 (이 작업을 간단하게 하고 싶으면 샘플 앱의 FFAVPlayerLifecycleWrapper를 참고한다.)
 ```kotlin
 fun onStart() {
-    player.onStart()
+    player?.onStart()
 }
 
 fun onResume() {
-    player.onResume()
+    player?.onResume()
 }
 
 fun onPause() {
-    player.onPause()
+    player?.onPause()
 }
 
 fun onStop() {
-    player.onStop()
+    player?.onStop()
 }
 
 fun onDestroy() {
-    player.onDestroy()
+    player?.onDestroy()
 }
 ```
 
