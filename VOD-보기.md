@@ -7,7 +7,6 @@
 ```
 fun createPlayer(
     context: Context,
-    video: Video,
-    lifecycle: Lifecycle? = null
+    video: Video
 ): FFPlayer?
 ```
