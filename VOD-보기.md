@@ -13,7 +13,7 @@ fun createPlayer(
 
 ### Lifecycle
 라이프 싸이클에 맞게 아래의 함수를 호출해 주어야 한다.
-(이 작업을 간단하게 하고 싶으면 샘플 앱의 FFAVPlayerLifecycleWrapper를 참고한다.)
+(이 작업을 간단하게 하고 싶으면 샘플 앱의 FFPlayerLifecycleWrapper를 참고한다.)
 ```kotlin
 fun onStart() {
     player?.onStart()
