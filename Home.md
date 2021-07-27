@@ -28,6 +28,7 @@ allprojects {
 implementation('com.jocoos.flipflop:flipflop-core:0.7.41@aar') {
     transitive = true
 }
+implementation 'com.amazonaws:aws-android-sdk-s3:2.6.31'
 ```
 
 ## 사용방법
