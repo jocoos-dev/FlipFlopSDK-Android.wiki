@@ -7,19 +7,25 @@ FlipFlop SDK
  - 라이브 커머스 SDK
  - 빠르고 편하게 자사 서비스에 동영상 관련 기능을 추가할 수 있도록 해준다.
 
+## 설치전 필수 사항
+
+ - 웹에서 회원가입을 한다. : https://www.flipflop.tv
+ - 로그인 후 애플리케이션을 생성한다.
+ - 애플리케이션의 설정에서 App Key와 App Secret을 확인한다.(이후 SDK 초기화에 필요)
+
 ## 설치
 
  - 최상위 build.gradle에 다음 항목을 추가한다.
 ```
 allprojects {
     repositories {
-        maven { url 'https://dl.bintray.com/jocoos/flipflop/' }
+        maven { url 'https://jocoos.jfrog.io/artifactory/default-maven-local/' }
     }
 }
 ```
  - 프로젝트의 build.gradle에 다음 항목을 추가한다.
 ```
-implementation('com.jocoos.flipflop:flipflop-core:0.7.40@aar') {
+implementation('com.jocoos.flipflop:flipflop-core:0.7.41@aar') {
     transitive = true
 }
 ```
@@ -47,7 +53,7 @@ implementation('com.jocoos.flipflop:flipflop-core:0.7.40@aar') {
 
 3. SDK 초기화
 
- - 웹에서 회원가입 후 생성된 client id와 client secret을 사용하여 SDK 초기화를 한다.
+ - 웹에서 생성한 애플리케이션의 app_key와 app_secret을 사용하여 SDK 초기화를 한다.
  - Application instance의 onCreate()에서 호출하는 것을 추천한다.
 
 ```
