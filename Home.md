@@ -9,7 +9,7 @@ FlipFlop SDK
 
 ## 설치전 필수 사항
 
- - 웹에서 회원가입을 한다. : https://www.flipflop.tv
+ - 웹에서 회원가입을 한다: https://www.flipflop.tv
  - 로그인 후 애플리케이션을 생성한다.
  - 애플리케이션의 설정에서 App Key와 App Secret을 확인한다.(이후 SDK 초기화에 필요)
 
