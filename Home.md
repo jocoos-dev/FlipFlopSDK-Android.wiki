@@ -59,7 +59,7 @@ implementation 'com.amazonaws:aws-android-sdk-s3:2.6.31' {
  - 대시보드에서 생성한 애플리케이션의 app key와 app secret을 사용하여 초기화를 한다.
  - Application instance의 onCreate()에서 호출해준다.
 
-```
+```kotlin
 FlipFlop.initialize(appKey: String, appSecret: String)
 ```
 
@@ -67,7 +67,7 @@ FlipFlop.initialize(appKey: String, appSecret: String)
  - 앱 시작시 또는 라이브 하거나 보기전에 호출해준다.
  - userId와 username은 필수이고, profilePhotoUrl은 선택이다.
 
-```
+```kotlin
 val instance = FlipFlop.authorize(userId, username, profilePhotoUrl)
 ```
 
@@ -78,7 +78,7 @@ val instance = FlipFlop.authorize(userId, username, profilePhotoUrl)
 
 2. 라이브를 하기 위한 instance 생성하기
 
-```
+```kotlin
 val streamer = instance.createHQStreamer()?.apply {
     listener = this@Activity // 송출 관련 리스너 연결
     prepare(context, view, StreamerConfig(videoBitrate = 3000 * 1024) // 송출 준비
@@ -89,7 +89,7 @@ val streamer = instance.createHQStreamer()?.apply {
 
 3. 라이브 송출 시작하기
 
-```
+```kotlin
 streamer.start(title, content)
 ```
 > 
@@ -97,7 +97,7 @@ streamer.start(title, content)
 4. 라이브 송출 중단하기
 > 송출 중단 후 명시적으로 FLIPFLOP에 라이브가 중단되었음을 알려주어야 한다.
 > 알려주지 않으면 지정된 시간(기본 10분)이 지나야 라이브가 끝난 것으로 처리된다.
-```
+```kotlin
 streamer.reset() // 송출 중단
 val videoKey = streamer.getVideoKey()
 instance.stopVideo(videoKey)
@@ -113,7 +113,7 @@ instance.stopVideo(videoKey)
 
 6. 채팅 메시지
 > 메시지 보내기
-```
+```kotlin
 val message = FFMessage(message = "chat message", messageType = FFMessageType.MESSAGE)
 streamer.sendMessage(message)
 ```
@@ -157,17 +157,33 @@ streamer.sendMessage(message)
 > com.jocoos.flipflop.view.FFView 를 사용한다.
 
 2. 라이브를 보기 위한 instance를 생성한다.
-```
+```kotlin
 val player = instance.createPlayer(context, video)
 ```
 > video : 라이브 정보
 
 3. 라이브를 볼 때 안드로이드 라이프 사이클에 맞게 관련 함수 호출을 해주어야 한다.
-> onStart => start
-> onStop => stop
-> onResume => resume
-> onPause => pause
-> onDestroy => reset
+```kotlin
+fun onStart() {
+    player?.onStart()
+}
+
+fun onResume() {
+    player?.onResume()
+}
+
+fun onPause() {
+    player?.onPause()
+}
+
+fun onStop() {
+    player?.onStop()
+}
+
+fun onDestroy() {
+    player?.onDestroy()
+}
+```
 
 ## VOD 보기
 
@@ -175,14 +191,30 @@ val player = instance.createPlayer(context, video)
 > com.jocoos.flipflop.view.FFView 를 사용한다.
 
 2. VOD를 보기 위한 instance를 생성한다.
-```
+```kotlin
 val player = instance.createPlayer(context, video)
 ```
 > video : 라이브 정보
 
 3. VOD를 볼 때 안드로이드 라이프 사이클에 맞게 관련 함수 호출을 해주어야 한다.
-> onStart => start
-> onStop => stop
-> onResume => resume
-> onPause => pause
-> onDestroy => reset
+```kotlin
+fun onStart() {
+    player?.onStart()
+}
+
+fun onResume() {
+    player?.onResume()
+}
+
+fun onPause() {
+    player?.onPause()
+}
+
+fun onStop() {
+    player?.onStop()
+}
+
+fun onDestroy() {
+    player?.onDestroy()
+}
+```
