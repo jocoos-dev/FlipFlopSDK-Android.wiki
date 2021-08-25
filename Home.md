@@ -186,23 +186,23 @@ val player = instance.createPlayer(context, video)
 3. 라이브를 볼 때 안드로이드 라이프 사이클에 맞게 관련 함수 호출을 해주어야 한다.
 ```kotlin
 fun onStart() {
-    player?.onStart()
+    player?.start()
 }
 
 fun onResume() {
-    player?.onResume()
+    player?.resume()
 }
 
 fun onPause() {
-    player?.onPause()
+    player?.pause()
 }
 
 fun onStop() {
-    player?.onStop()
+    player?.stop()
 }
 
 fun onDestroy() {
-    player?.onDestroy()
+    player?.reset()
 }
 ```
 
@@ -220,22 +220,22 @@ val player = instance.createPlayer(context, video)
 3. VOD를 볼 때 안드로이드 라이프 사이클에 맞게 관련 함수 호출을 해주어야 한다.
 ```kotlin
 fun onStart() {
-    player?.onStart()
+    player?.start()
 }
 
 fun onResume() {
-    player?.onResume()
+    player?.resume()
 }
 
 fun onPause() {
-    player?.onPause()
+    player?.pause()
 }
 
 fun onStop() {
-    player?.onStop()
+    player?.stop()
 }
 
 fun onDestroy() {
-    player?.onDestroy()
+    player?.reset()
 }
 ```
