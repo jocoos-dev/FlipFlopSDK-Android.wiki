@@ -106,9 +106,13 @@ instance.stopVideo(videoKey)
 5. 송출 관련 리스너
 > FFStreamerListener
 >> onPrepared : prepare가 정상적으로 이루어졌을 때 호출된다.
+
 >> onStarted : 라이브 송출이 정상적으로 이루어졌을 때 호출된다.
+
 >> onChatMessageReceived : 채팅 메시지가 들어오면 호출된다.
+
 >> onStopped : 라이브 송출이 중단되었을 때 호출된다.
+
 >> onError : 라이브 송출 중 에러가 발생했을 떄 호출된다.
 
 6. 채팅 메시지
@@ -119,35 +123,52 @@ streamer.sendMessage(message)
 ```
 > 메시지 받기
 >> FFStreamerListener의 onChatMessageReceived를 통해 들어온 메시지를 처리한다.
+
 > 통계 정보
 >> 동접자 수와 전체 참여자 수를 알 수 있다.
+
 >> FFMessage의 participantCount와 totalWatchCount의 값을 통해 알 수 있다.
 
 7. 부가 기능
 > 카메라 전면/후면 전환 : switchCamera
+
 > 카메라 좌우 반전 : changeMirrorMode
+
 > 카메라 줌 : setCameraZoom
+
 > 카메라 포커스
 >> 선택지점 포커스 : tapToFocus
+
 >> 오토 포커스 on/off : enableAutoFocus/disableAutoFocus
+
 > 영상 필터 적용
 >> 5가지 필터 사용 가능 : warm, dark, dramatic cool, vivid warm, vivid dark
+
 >> setFilter
+
 > 영상에 이미지 합성하기 : setOverlayImage
+
 > audio 여부 : setMute
+
 > PIP 모드
 >> 백그라운드에 이미지 적용. 카메라 영상은 화면에 작게
+
 >> setBackground, setBackgroundScaleMode, setPipMode
+
 > 비트레이트 변경
 >> setVideoBitrateOnFly
+
 >> unit : bps
+
 > adaptive video bitrate 설정
 >> adaptiveBitrate = true or false
 
 8. 재시작
 > 네트워크가 끊기거나 홈으로 이동하는 경우 송출이 중단된다. 이러한 경우 앱에서 재시작을 해주어야 한다.
+
 > 네트워크가 끊긴 경우
 >> retryStreaming 함수 호출
+
 > 홈으로 나갔다 돌아오는 경우
 >> reset 호출 후 instance 생성을 다시 한 후 start를 호출해준다.
 
