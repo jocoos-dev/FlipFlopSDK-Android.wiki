@@ -13,7 +13,9 @@ FlipFlop SDK
  - 로그인 후 애플리케이션을 생성한다.
  - 애플리케이션의 설정에서 App Key와 App Secret을 확인한다.(이후 SDK 초기화에 필요)
 
-## 설치
+## SDK 사용을 위한 사전작업
+
+### sdk 가져오기
 
  - 최상위 build.gradle에 다음 항목을 추가한다.
 ```
@@ -25,26 +27,26 @@ allprojects {
 ```
  - 프로젝트의 build.gradle에 다음 항목을 추가한다.
 ```
-implementation('com.jocoos.flipflop:flipflop-core:0.7.41@aar') {
+implementation('com.jocoos.flipflop:flipflop-core:0.11.1@aar') {
     transitive = true
 }
-implementation 'com.amazonaws:aws-android-sdk-s3:2.6.31'
+implementation 'com.amazonaws:aws-android-sdk-s3:2.6.31' {
+    transitive = true
+}
 ```
 
-## 사용방법
-
-1. AndroidManifest.xml에 아래의 내용을 추가하여 권한이 허용되도록 한다.
+### 권한 허용하기
 
 ```
 <uses-permission android:name="android.permission.INTERNET"/>
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
-<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
 <uses-permission android:name="android.permission.CAMERA"/>
 <uses-permission android:name="android.permission.RECORD_AUDIO"/>
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 ```
 
-2. Amazon 관련 서비스가 동작할 수 있도록 아래의 내용을 AndroidManifest.xml에 추가한다.
+### Amazon 관련 서비스가 동작할 수 있도록 아래의 내용을 AndroidManifest.xml에 추가한다.
 
 ```
 <service
@@ -52,26 +54,135 @@ implementation 'com.amazonaws:aws-android-sdk-s3:2.6.31'
     android:enabled="true"/>
 ```
 
-3. SDK 초기화
+### SDK 초기화
 
- - 웹에서 생성한 애플리케이션의 app_key와 app_secret을 사용하여 SDK 초기화를 한다.
- - Application instance의 onCreate()에서 호출하는 것을 추천한다.
-
-```
-fun FlipFlop.initialize(clientId: String, clientSecret: String)
-```
-
-4. 사용자 인증
-
- - FlipFlop SDK를 사용하려면 위의 초기화 후 사용자 정보를 SDK에 넣어서 인증을 해주어야 한다.
- - 여기서 얻은 FlipFlop instance를 사용해서 SDK가 제공하는 기능을 사용하게 된다.
- - userId와 username은 필수이고 비어 있어서도 안된다.
- - profileUrl은 선택이다.
+ - 대시보드에서 생성한 애플리케이션의 app key와 app secret을 사용하여 초기화를 한다.
+ - Application instance의 onCreate()에서 호출해준다.
 
 ```
-suspend fun authorize(userId: String, username: String, profileUrl: String? = null): FFResult<FlipFlop, FlipFlopException>
+FlipFlop.initialize(appKey: String, appSecret: String)
 ```
 
-5. 마무리
+ - 초기화 후 사용자 정보를 SDK에 넣어서 인증을 해준다.
+ - 앱 시작시 또는 라이브 하거나 보기전에 호출해준다.
+ - userId와 username은 필수이고, profilePhotoUrl은 선택이다.
 
- - SDK에서 제공하는 기능을 사용하는 앱을 개발한다.
+```
+val instance = FlipFlop.authorize(userId, username, profilePhotoUrl)
+```
+
+## 라이브 하기
+
+1. 카메라 화면을 보기 위한 View 지정
+> com.jocoos.flipflop.view.FFView 를 사용한다.
+
+2. 라이브를 하기 위한 instance 생성하기
+
+```
+val streamer = instance.createHQStreamer()?.apply {
+    listener = this@Activity // 송출 관련 리스너 연결
+    prepare(context, view, StreamerConfig(videoBitrate = 3000 * 1024) // 송출 준비
+}
+```
+
+> prepare의 세번째 parameter인 StreamerConfig를 통해 영상의 값을 조절할 수 있다 : width, height, videoBitrate, cameraPos 등등
+
+3. 라이브 송출 시작하기
+
+```
+streamer.start(title, content)
+```
+> 
+
+4. 라이브 송출 중단하기
+> 송출 중단 후 명시적으로 FLIPFLOP에 라이브가 중단되었음을 알려주어야 한다.
+> 알려주지 않으면 지정된 시간(기본 10분)이 지나야 라이브가 끝난 것으로 처리된다.
+```
+streamer.reset() // 송출 중단
+val videoKey = streamer.getVideoKey()
+instance.stopVideo(videoKey)
+```
+
+5. 송출 관련 리스너
+> FFStreamerListener
+>> onPrepared : prepare가 정상적으로 이루어졌을 때 호출된다.
+>> onStarted : 라이브 송출이 정상적으로 이루어졌을 때 호출된다.
+>> onChatMessageReceived : 채팅 메시지가 들어오면 호출된다.
+>> onStopped : 라이브 송출이 중단되었을 때 호출된다.
+>> onError : 라이브 송출 중 에러가 발생했을 떄 호출된다.
+
+6. 채팅 메시지
+> 메시지 보내기
+```
+val message = FFMessage(message = "chat message", messageType = FFMessageType.MESSAGE)
+streamer.sendMessage(message)
+```
+> 메시지 받기
+>> FFStreamerListener의 onChatMessageReceived를 통해 들어온 메시지를 처리한다.
+> 통계 정보
+>> 동접자 수와 전체 참여자 수를 알 수 있다.
+>> FFMessage의 participantCount와 totalWatchCount의 값을 통해 알 수 있다.
+
+7. 부가 기능
+> 카메라 전면/후면 전환 : switchCamera
+> 카메라 좌우 반전 : changeMirrorMode
+> 카메라 줌 : setCameraZoom
+> 카메라 포커스
+>> 선택지점 포커스 : tapToFocus
+>> 오토 포커스 on/off : enableAutoFocus/disableAutoFocus
+> 영상 필터 적용
+>> 5가지 필터 사용 가능 : warm, dark, dramatic cool, vivid warm, vivid dark
+>> setFilter
+> 영상에 이미지 합성하기 : setOverlayImage
+> audio 여부 : setMute
+> PIP 모드
+>> 백그라운드에 이미지 적용. 카메라 영상은 화면에 작게
+>> setBackground, setBackgroundScaleMode, setPipMode
+> 비트레이트 변경
+>> setVideoBitrateOnFly
+>> unit : bps
+> adaptive video bitrate 설정
+>> adaptiveBitrate = true or false
+
+8. 재시작
+> 네트워크가 끊기거나 홈으로 이동하는 경우 송출이 중단된다. 이러한 경우 앱에서 재시작을 해주어야 한다.
+> 네트워크가 끊긴 경우
+>> retryStreaming 함수 호출
+> 홈으로 나갔다 돌아오는 경우
+>> reset 호출 후 instance 생성을 다시 한 후 start를 호출해준다.
+
+## 라이브 보기
+
+1. 라이브를 보기 위한 View 지정
+> com.jocoos.flipflop.view.FFView 를 사용한다.
+
+2. 라이브를 보기 위한 instance를 생성한다.
+```
+val player = instance.createPlayer(context, video)
+```
+> video : 라이브 정보
+
+3. 라이브를 볼 때 안드로이드 라이프 사이클에 맞게 관련 함수 호출을 해주어야 한다.
+> onStart => start
+> onStop => stop
+> onResume => resume
+> onPause => pause
+> onDestroy => reset
+
+## VOD 보기
+
+1. VOD를 보기 위한 View 지정
+> com.jocoos.flipflop.view.FFView 를 사용한다.
+
+2. VOD를 보기 위한 instance를 생성한다.
+```
+val player = instance.createPlayer(context, video)
+```
+> video : 라이브 정보
+
+3. VOD를 볼 때 안드로이드 라이프 사이클에 맞게 관련 함수 호출을 해주어야 한다.
+> onStart => start
+> onStop => stop
+> onResume => resume
+> onPause => pause
+> onDestroy => reset
