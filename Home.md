@@ -44,6 +44,8 @@ implementation 'com.amazonaws:aws-android-sdk-s3:2.6.31' {
 <uses-permission android:name="android.permission.CAMERA"/>
 <uses-permission android:name="android.permission.RECORD_AUDIO"/>
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
+<uses-feature android:name="android.hardware.camera.autofocus"/>
 ```
 
 ### Amazon 관련 서비스가 동작할 수 있도록 아래의 내용을 AndroidManifest.xml에 추가한다.
