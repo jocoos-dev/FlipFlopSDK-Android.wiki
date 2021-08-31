@@ -184,6 +184,8 @@ streamer.sendMessage(message)
 2. 라이브를 보기 위한 instance를 생성한다.
 ```kotlin
 val player = instance.createPlayer(context, video)
+player.listener = this // 플레이어 관련 리스너를 연결한다.
+player.prepare(context, view) // 라이브를 보여줄 View를 연결한다.
 ```
 > video : 라이브 정보
 
@@ -210,6 +212,20 @@ fun onDestroy() {
 }
 ```
 
+4. FFPlayerListener
+
+>> onPrepared : prepare가 정상적으로 이루어졌을 때 호출됨
+
+>> onStarted : 라이브 송출이 정상적으로 이루어졌을 때 호출됨
+
+>> onChatMessageReceived : 채팅 메시지가 들어오면 호출됨
+
+>> onChatStatReceived: 채팅 관련 통계 정보가 들어오면 호출됨
+
+>> onStopped : 라이브 송출이 중단되었을 때 호출됨
+
+>> onError : 라이브 송출 중 에러가 발생했을 때 호출됨
+
 ## VOD 보기
 
 1. VOD를 보기 위한 View 지정
@@ -218,6 +234,8 @@ fun onDestroy() {
 2. VOD를 보기 위한 instance를 생성한다.
 ```kotlin
 val player = instance.createPlayer(context, video)
+player.listener = this // 플레이어 관련 리스너를 연결한다.
+player.prepare(context, view) // VOD를 보여줄 View를 연결한다.
 ```
 > video : 라이브 정보
 
@@ -243,3 +261,21 @@ fun onDestroy() {
     player?.reset()
 }
 ```
+
+4. FFPlayerListener
+
+>> onPrepared : prepare가 정상적으로 이루어졌을 때 호출됨
+
+>> onStarted : 라이브 송출이 정상적으로 이루어졌을 때 호출됨
+
+>> onChatMessageReceived : 채팅 메시지가 들어오면 호출됨
+
+>> onChatStatReceived: 채팅 관련 통계 정보가 들어오면 호출됨
+
+>> onStopped : 라이브 송출이 중단되었을 때 호출됨
+
+>> onCompleted : 라이브 송출이 끝났을 때 호출됨
+
+>> onSeek : seek를 통해 영상 위치 이동시 호출됨
+
+>> onError : 라이브 송출 중 에러가 발생했을 때 호출됨
