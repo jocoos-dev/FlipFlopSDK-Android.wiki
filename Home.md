@@ -216,15 +216,15 @@ fun onDestroy() {
 
 >> onPrepared : prepare가 정상적으로 이루어졌을 때 호출됨
 
->> onStarted : 라이브 송출이 정상적으로 이루어졌을 때 호출됨
+>> onStarted : 라이브 플레이가 정상적으로 이루어졌을 때 호출됨
 
 >> onChatMessageReceived : 채팅 메시지가 들어오면 호출됨
 
 >> onChatStatReceived: 채팅 관련 통계 정보가 들어오면 호출됨
 
->> onStopped : 라이브 송출이 중단되었을 때 호출됨
+>> onStopped : 라이브가 중단되었을 때 호출됨
 
->> onError : 라이브 송출 중 에러가 발생했을 때 호출됨
+>> onError : 라이브 보는 중 에러가 발생했을 때 호출됨
 
 ## VOD 보기
 
@@ -266,16 +266,16 @@ fun onDestroy() {
 
 >> onPrepared : prepare가 정상적으로 이루어졌을 때 호출됨
 
->> onStarted : 라이브 송출이 정상적으로 이루어졌을 때 호출됨
+>> onStarted : VOD가 정상적으로 플레이 되었을 때 호출됨
 
 >> onChatMessageReceived : 채팅 메시지가 들어오면 호출됨
 
 >> onChatStatReceived: 채팅 관련 통계 정보가 들어오면 호출됨
 
->> onStopped : 라이브 송출이 중단되었을 때 호출됨
+>> onStopped : VOD가 중단되었을 때 호출됨
 
->> onCompleted : 라이브 송출이 끝났을 때 호출됨
+>> onCompleted : VOD가 끝났을 때 호출됨
 
->> onSeek : seek를 통해 영상 위치 이동시 호출됨
+>> onSeek : 영상 위치 이동시 호출됨
 
->> onError : 라이브 송출 중 에러가 발생했을 때 호출됨
+>> onError : VOD 중 에러가 발생했을 때 호출됨
