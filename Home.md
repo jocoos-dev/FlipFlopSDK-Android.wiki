@@ -113,6 +113,8 @@ instance.stopVideo(videoKey)
 
 >> onChatMessageReceived : 채팅 메시지가 들어오면 호출된다.
 
+>> onChatStateReceived : 채팅 관련 통계 정보가 들어오면 호출된다.
+
 >> onStopped : 라이브 송출이 중단되었을 때 호출된다.
 
 >> onError : 라이브 송출 중 에러가 발생했을 떄 호출된다.
