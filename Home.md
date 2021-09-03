@@ -8,7 +8,7 @@ FlipFlop SDK
 
 ## 요구사항
 
- - min sdk version : 21
+ - 최소 Android SDK 21 이상
 
 ## 설치전 필수 사항
 
