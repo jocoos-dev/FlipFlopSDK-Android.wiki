@@ -68,6 +68,7 @@ FlipFlop.initialize(appKey: String, appSecret: String)
  - 초기화 후 사용자 정보를 SDK에 넣어서 인증을 해준다.
  - 앱 시작시 또는 라이브 하거나 보기전에 호출해준다.
  - userId와 username은 필수이고, profilePhotoUrl은 선택이다.
+ - userId는 숫자 또는 영문자만 입력 가능하고(a-zA-Z0-9), 특수문자는 사용할 수 없습니다.
 
 ```kotlin
 val instance = FlipFlop.authorize(userId, username, profilePhotoUrl)
