@@ -27,7 +27,7 @@ allprojects {
 ```
  - 프로젝트의 build.gradle에 다음 항목을 추가한다.
 ```
-implementation('com.jocoos.flipflop:flipflop-core:0.11.1@aar') {
+implementation('com.jocoos.flipflop:flipflop-core:0.11.5@aar') {
     transitive = true
 }
 implementation 'com.amazonaws:aws-android-sdk-s3:2.6.31' {
