@@ -6,6 +6,10 @@ FlipFlop SDK
 
  - 라이브 커머스 FLIPFLOP SDK
 
+## 요구사항
+
+ - min sdk version : 21
+
 ## 설치전 필수 사항
 
  - 웹에서 회원가입을 한다: https://www.flipflop.tv
