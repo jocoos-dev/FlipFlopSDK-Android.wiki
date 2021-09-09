@@ -30,7 +30,7 @@ allprojects {
 ```
  - 프로젝트의 build.gradle에 다음 항목을 추가한다.
 ```
-implementation('com.jocoos.flipflop:flipflop-core:0.11.5@aar') {
+implementation('com.jocoos.flipflop:flipflop-core:0.11.7@aar') {
     transitive = true
 }
 implementation 'com.amazonaws:aws-android-sdk-s3:2.6.31' {
@@ -71,7 +71,7 @@ FlipFlop.initialize(appKey: String, appSecret: String)
  - 초기화 후 사용자 정보를 SDK에 넣어서 인증을 해준다.
  - 앱 시작시 또는 라이브 하거나 보기전에 호출해준다.
  - userId와 username은 필수이고, profilePhotoUrl은 선택이다.
- - userId는 숫자 또는 영문자만 입력 가능하고(a-zA-Z0-9), 특수문자는 사용할 수 없습니다.
+ - userId는 숫자 또는 영문자만 입력 가능하고(a-zA-Z0-9), 특수문자는 사용할 수 없다.
 
 ```kotlin
 val instance = FlipFlop.authorize(userId, username, profilePhotoUrl)
@@ -85,13 +85,13 @@ val instance = FlipFlop.authorize(userId, username, profilePhotoUrl)
 2. 라이브를 하기 위한 instance 생성하기
 
 ```kotlin
-val streamer = instance.createHQStreamer()?.apply {
+val streamer = instance.getStreamer()?.apply {
     listener = this@Activity // 송출 관련 리스너 연결
-    prepare(context, view, StreamerConfig(videoBitrate = 3000 * 1024) // 송출 준비
+    prepare(context, view, FFStreamerConfig(videoBitrate = 3000 * 1024) // 송출 준비
 }
 ```
 
-- prepare의 세번째 parameter인 StreamerConfig를 통해 영상의 값을 조절할 수 있다 : width, height, videoBitrate, cameraPos 등등
+- prepare의 세번째 parameter인 FFStreamerConfig를 통해 영상의 값을 조절할 수 있다 : width, height, videoBitrate, cameraPos 등등
 
 3. 라이브 송출 시작하기
 
@@ -113,14 +113,13 @@ instance.stopVideo(videoKey)
   - onPrepared : prepare가 정상적으로 이루어졌을 때 호출된다.
   - onStarted : 라이브 송출이 정상적으로 이루어졌을 때 호출된다.
   - onChatMessageReceived : 채팅 메시지가 들어오면 호출된다.
-  - onChatStateReceived : 채팅 관련 통계 정보가 들어오면 호출된다.
   - onStopped : 라이브 송출이 중단되었을 때 호출된다.
   - onError : 라이브 송출 중 에러가 발생했을 떄 호출된다.
 
 6. 채팅 메시지
 - 메시지 보내기
 ```kotlin
-val message = FFMessage(message = "chat message", messageType = FFMessageType.MESSAGE)
+val message = "chat message"
 streamer.sendMessage(message)
 ```
 - 메시지 받기
@@ -131,24 +130,25 @@ streamer.sendMessage(message)
 
 7. 부가 기능
 - 카메라 전면/후면 전환 : switchCamera()
-- 카메라 좌우 반전 : changeMirrorMode()
-- 카메라 줌 : setCameraZoom()
+- 카메라 좌우 반전 : videoMirror(mirror: Boolean)
+- 카메라 줌 : zoom(factor: Float)
 - 카메라 포커스
-  - 선택지점 포커스 : tapToFocus()
-  - 오토 포커스 on/off : enableAutoFocus()/disableAutoFocus()
+  - 선택지점 포커스 : setPointOfInterest(x: Float, y: Float)
+  - 오토 포커스 on/off : continuousAutoFocus
 - 영상 필터 적용
   - 5가지 필터 사용 가능 : warm, dark, dramatic cool, vivid warm, vivid dark
-  - setFilter()
-- 영상에 이미지 합성하기 : setOverlayImage()
-- audio 여부 : setMute()
+  - setFilter(filterType: FFFilterType)
+- 영상에 이미지 합성하기 : setOverlayImage(inputStream: InputStream? = null, scaleMode: FFScaleMode = FFScaleMode.NONE)
+- audio 여부 : mute(on: Boolean)
 - PIP 모드
   - 백그라운드에 이미지 적용. 카메라 영상은 화면에 작게
-  - setBackground, setBackgroundScaleMode, setPipMode
+  - setBackground(bitmap: Bitmap? = null)
+  - setBackgroundScaleMode(scaleMode: FFScaleMode)
+  - setPipMode(enabled: Boolean, topPx: Int = 20, rightPx: Int = 20, pipRatio: Float = 0.2f)
 - 비트레이트 변경
-  - setVideoBitrateOnFly()
-  - unit : bps
+  - videoBitrateOnFly: Int
 - adaptive video bitrate 설정
-  - adaptiveBitrate = true or false
+  - adaptiveBitrate: Boolean = true or false
 
 8. 재시작
 
