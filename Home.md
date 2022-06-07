@@ -1,3 +1,8 @@
+# SDK 사용 방법을 위해 [FlipFlop](https://www.flipflop.tv/)의 Document 메뉴 참고
+
+---
+# Deprecated
+
 # FlipFlop SDK for Android
 
 FlipFlop SDK
