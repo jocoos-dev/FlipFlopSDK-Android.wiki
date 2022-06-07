@@ -29,13 +29,13 @@ FlipFlop SDK
 ```
 allprojects {
     repositories {
-        maven { url 'https://jocoos.jfrog.io/artifactory/default-maven-local/' }
+        maven { url 'https://jocoos2.jfrog.io/artifactory/default-maven-local/' }
     }
 }
 ```
  - 프로젝트의 build.gradle에 다음 항목을 추가한다.
 ```
-implementation('com.jocoos.flipflop:flipflop-core:0.11.9@aar') {
+implementation('com.jocoos.flipflop:flipflop-core:0.11.10@aar') {
     transitive = true
 }
 implementation 'com.amazonaws:aws-android-sdk-s3:2.6.31' {
